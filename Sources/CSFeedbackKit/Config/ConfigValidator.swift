@@ -9,7 +9,7 @@ enum ConfigValidator {
     /// `nil` children mean "any keys" (free-form objects like headers and metadata).
     private static let topLevel: Set<String> = [
         "$schema", "version", "enabledIn", "enabledWhen", "tester", "fields", "tags",
-        "destinations", "attachments", "triggers", "session", "copy", "storage",
+        "destinations", "rememberLastDestination", "attachments", "triggers", "session", "copy", "storage",
     ]
     private static let objectKeys: [String: Set<String>] = [
         "tester": ["source", "field", "prompt"],

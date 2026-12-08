@@ -514,6 +514,10 @@ final class FeedbackComposerViewController: UIViewController, UITextViewDelegate
 
         guard let selectedDestinationID else { return }
         var draft = currentDraft()
+        // Only a real choice is worth remembering: a lone match is selected automatically.
+        if configuration.rememberLastDestination, Feedback.availableDestinations(for: capture, draft: draft).count > 1 {
+            UserDefaults.standard.set(selectedDestinationID, forKey: Self.lastDestinationKey)
+        }
         draft.destinationID = selectedDestinationID
         send(draft)
     }
@@ -533,11 +537,20 @@ final class FeedbackComposerViewController: UIViewController, UITextViewDelegate
         )
     }
 
+    private static let lastDestinationKey = "CSFeedbackKit.lastDestination"
+
+    /// Destination last sent to, when `rememberLastDestination` is on. Preselected while it matches.
+    private var rememberedDestinationID: String? {
+        guard configuration.rememberLastDestination else { return nil }
+        return UserDefaults.standard.string(forKey: Self.lastDestinationKey)
+    }
+
     @objc private func updateDestinations() {
         let destinations = Feedback.availableDestinations(for: capture, draft: currentDraft())
         let selected = destinations.count == 1
             ? destinations.first
             : destinations.first { $0.id == selectedDestinationID }
+                ?? destinations.first { $0.id == rememberedDestinationID }
         selectedDestinationID = selected?.id
 
         var config = UIButton.Configuration.filled()

@@ -86,6 +86,11 @@
         "$ref": "#/$defs/destination"
       }
     },
+    "rememberLastDestination": {
+      "description": "Composer preselects the destination the tester last sent to, when several match. Default: false, testers choose each time.",
+      "type": "boolean",
+      "default": false
+    },
     "attachments": {
       "description": "Each section absent means off. Present means on unless enabled is false.",
       "type": "object",

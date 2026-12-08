@@ -20,6 +20,9 @@ public struct FeedbackConfig: Codable, Sendable, Equatable {
     public var fields: [FieldConfig]
     public var tags: [TagConfig]
     public var destinations: [DestinationConfig]
+    /// Composer preselects the destination the tester last sent to, when it's one of several
+    /// that match. Off by default: testers choose each time.
+    public var rememberLastDestination: Bool
     public var attachments: AttachmentsConfig
     public var triggers: [TriggerConfig]
     public var session: SessionConfig
@@ -36,6 +39,7 @@ public struct FeedbackConfig: Codable, Sendable, Equatable {
         fields = try c.decodeIfPresent([FieldConfig].self, forKey: .fields) ?? []
         tags = try c.decodeIfPresent([TagConfig].self, forKey: .tags) ?? []
         destinations = try c.decode([DestinationConfig].self, forKey: .destinations)
+        rememberLastDestination = try c.decodeIfPresent(Bool.self, forKey: .rememberLastDestination) ?? false
         attachments = try c.decodeIfPresent(AttachmentsConfig.self, forKey: .attachments) ?? AttachmentsConfig()
         triggers = try c.decodeIfPresent([TriggerConfig].self, forKey: .triggers) ?? []
         session = try c.decodeIfPresent(SessionConfig.self, forKey: .session) ?? SessionConfig()

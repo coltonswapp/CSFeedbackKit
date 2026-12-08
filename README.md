@@ -232,6 +232,8 @@ on the network.
 When multiple destinations match a note's environment, tags, and fields, choose one from the
 destination menu beside the paper-plane Send button. The menu shows each destination's optional
 `name` and falls back to its `id`. A single matching destination is selected automatically.
+Set `"rememberLastDestination": true` at the top level to preselect the destination the tester last
+sent to, when it still matches. It's off by default, so testers choose each time.
 For custom composers, use `Feedback.availableDestinations(for:draft:)` and set
 `FeedbackDraft.destinationID` before saving or submitting. Leaving it unset sends to all matching
 destinations. Retries and manual resends use the destinations saved with the note.

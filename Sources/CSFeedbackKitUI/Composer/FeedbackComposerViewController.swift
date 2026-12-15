@@ -97,6 +97,10 @@ final class FeedbackComposerViewController: UIViewController, UITextViewDelegate
         destinationButton.showsMenuAsPrimaryAction = true
         destinationButton.accessibilityLabel = "Destination"
         destinationButton.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        // Nothing to choose when only one destination can ever match here: Send goes straight to it.
+        destinationButton.isHidden = configuration.destinations
+            .filter { $0.environments.allowsEnvironment(capture.environment) }
+            .count <= 1
         sendButton.accessibilityLabel = configuration.copy.sendButton
         sendButton.addTarget(self, action: #selector(sendTapped), for: .touchUpInside)
         view.addSubview(actions)
@@ -565,14 +569,16 @@ final class FeedbackComposerViewController: UIViewController, UITextViewDelegate
             return attributes
         }
         config.title = selected?.displayName ?? (destinations.isEmpty ? "No destinations" : "Choose destination")
-        config.image = UIImage(systemName: "chevron.up.chevron.down")
+        // A lone match (the others ruled out by tags or fields) is shown but not choosable.
+        let choosable = destinations.count > 1
+        config.image = choosable ? UIImage(systemName: "chevron.up.chevron.down") : nil
         config.imagePlacement = .trailing
         config.imagePadding = 8
         config.titleLineBreakMode = .byTruncatingTail
         destinationButton.configuration = config
         destinationButton.accessibilityValue = config.title
 
-        destinationButton.menu = UIMenu(children: destinations.map { destination in
+        destinationButton.menu = !choosable ? nil : UIMenu(children: destinations.map { destination in
             UIAction(title: destination.displayName, state: destination.id == selectedDestinationID ? .on : .off) { [weak self] _ in
                 self?.selectedDestinationID = destination.id
                 self?.updateDestinations()

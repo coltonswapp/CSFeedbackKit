@@ -233,7 +233,7 @@ When multiple destinations match a note's environment, tags, and fields, choose 
 destination menu beside the paper-plane Send button. The menu shows each destination's optional
 `name` and falls back to its `id`. A single matching destination is selected automatically and
 can't be changed; when only one destination is configured for the environment, the menu is hidden
-and Send goes straight to it.
+and a full-width Send button (arrow plus the `copy.sendButton` text) goes straight to it.
 Set `"rememberLastDestination": true` at the top level to preselect the destination the tester last
 sent to, when it still matches. It's off by default, so testers choose each time.
 For custom composers, use `Feedback.availableDestinations(for:draft:)` and set

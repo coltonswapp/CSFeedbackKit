@@ -101,6 +101,8 @@ final class FeedbackComposerViewController: UIViewController, UITextViewDelegate
         destinationButton.isHidden = configuration.destinations
             .filter { $0.environments.allowsEnvironment(capture.environment) }
             .count <= 1
+        // Alone on the row, Send spells itself out and takes the full width.
+        if destinationButton.isHidden { sendButton.title = configuration.copy.sendButton }
         sendButton.accessibilityLabel = configuration.copy.sendButton
         sendButton.addTarget(self, action: #selector(sendTapped), for: .touchUpInside)
         view.addSubview(actions)
@@ -111,8 +113,6 @@ final class FeedbackComposerViewController: UIViewController, UITextViewDelegate
             actions.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -FeedbackPrimaryButton.horizontalInset),
             actions.bottomAnchor.constraint(equalTo: view.keyboardLayoutGuide.topAnchor, constant: -12),
             actions.heightAnchor.constraint(equalToConstant: FeedbackPrimaryButton.preferredHeight),
-
-            sendButton.widthAnchor.constraint(equalTo: actions.widthAnchor, multiplier: 1.0 / 3.0),
 
             scrollView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
             scrollView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
@@ -126,6 +126,9 @@ final class FeedbackComposerViewController: UIViewController, UITextViewDelegate
             stack.widthAnchor.constraint(equalTo: scrollView.frameLayoutGuide.widthAnchor, constant: -40),
             stack.heightAnchor.constraint(greaterThanOrEqualTo: scrollView.frameLayoutGuide.heightAnchor, constant: -32),
         ])
+        if !destinationButton.isHidden {
+            sendButton.widthAnchor.constraint(equalTo: actions.widthAnchor, multiplier: 1.0 / 3.0).isActive = true
+        }
 
         installKeyboardScrollObservers()
 

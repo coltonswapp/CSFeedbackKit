@@ -10,6 +10,14 @@ final class FeedbackPrimaryButton: UIButton {
         didSet { applyAppearance() }
     }
 
+    /// Shown beside the arrow. `nil`: the arrow alone.
+    var title: String? {
+        didSet {
+            guard oldValue != title else { return }
+            applyAppearance()
+        }
+    }
+
     override var isEnabled: Bool {
         didSet {
             guard oldValue != isEnabled else { return }
@@ -102,6 +110,15 @@ final class FeedbackPrimaryButton: UIButton {
         config.baseForegroundColor = titleColor
         config.image = UIImage(systemName: "arrow.up")
         config.preferredSymbolConfigurationForImage = UIImage.SymbolConfiguration(textStyle: .headline)
+        if let title {
+            config.title = title
+            config.imagePadding = 8
+            config.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { attributes in
+                var attributes = attributes
+                attributes.font = .preferredFont(forTextStyle: .headline)
+                return attributes
+            }
+        }
         configuration = config
     }
 }
